@@ -125,14 +125,21 @@ describe("estimateServeSpeed – hand-calculated examples", () => {
     for (const fps of [30, 60, 120, 240]) {
       for (const t of [0.5, 0.8, 1.2, 2]) {
         for (const x of [5, 10, 15, 20]) {
-          const r = estimateServeSpeed({
-            ...base,
-            contactTime: 0,
-            landingTime: t,
-            frameDuration: 1 / fps,
-            servePoint: { x: -2, y: 3 },
-            landingPoint: { x, y: 6 },
-          });
+          let r;
+          try {
+            r = estimateServeSpeed({
+              ...base,
+              contactTime: 0,
+              landingTime: t,
+              frameDuration: 1 / fps,
+              servePoint: { x: -2, y: 3 },
+              landingPoint: { x, y: 6 },
+            });
+          } catch (error) {
+            // short time + long distance is rejected as > 150 km/h, that is tested below
+            expect((error as EstimateError).code).toBe("speed_too_high");
+            continue;
+          }
           for (const v of [r.vAvg, r.v0]) {
             expect(v.minMs).toBeLessThanOrEqual(v.ms);
             expect(v.ms).toBeLessThanOrEqual(v.maxMs);
@@ -175,6 +182,7 @@ describe("estimateServeSpeed – rejections", () => {
     };
     expect(() => estimateServeSpeed({ ...longServe, landingTime: 3 })).not.toThrow();
     expectRejected({ ...longServe, landingTime: 3.01 }, "time_too_long");
+    expect(() => estimateServeSpeed({ ...longServe, landingTime: 3.333 })).toThrow("3,33 s");
   });
 
   it("rejects speeds above 150 km/h", () => {

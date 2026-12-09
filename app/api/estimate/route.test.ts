@@ -32,7 +32,12 @@ describe("POST /api/estimate", () => {
   });
 
   it("accepts the serve point 4 m behind the baseline and a landing point outside", async () => {
-    const res = await call({ ...valid, servePoint: { x: -4, y: 4 }, landingPoint: { x: 19, y: 10 } });
+    const res = await call({
+      ...valid,
+      landingTime: 2.1,
+      servePoint: { x: -4, y: 4 },
+      landingPoint: { x: 19, y: 10 },
+    });
     expect(res.status).toBe(200);
   });
 

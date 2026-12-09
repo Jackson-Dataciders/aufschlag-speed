@@ -27,6 +27,30 @@ export interface EditInfo {
   emptyOffset: number;
 }
 
+export interface EditListEntry {
+  /** In movie timescale units. */
+  segment_duration: number;
+  /** In track (media) timescale units, −1 for an empty edit. */
+  media_time: number;
+}
+
+/**
+ * Reduces an edit list (elst) to what matters for presentation times:
+ * leading empty edits shift the video later, the first real edit says at
+ * which media time presentation starts.
+ */
+export function editInfoFromEntries(entries: EditListEntry[] | undefined, movieTimescale: number): EditInfo {
+  let emptyOffset = 0;
+  for (const entry of entries ?? []) {
+    if (entry.media_time === -1) {
+      if (movieTimescale > 0) emptyOffset += entry.segment_duration / movieTimescale;
+      continue;
+    }
+    return { mediaTime: entry.media_time, emptyOffset };
+  }
+  return { mediaTime: 0, emptyOffset };
+}
+
 /** Tolerance (s) when comparing a playback position with frame start times. */
 const EPS = 1e-6;
 

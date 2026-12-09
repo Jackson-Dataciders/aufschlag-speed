@@ -85,7 +85,8 @@ export function CourtDiagram({ servePoint, landingPoint, onChange }: Props) {
 
   return (
     <div>
-      <p className="mb-2 text-sm font-medium text-slate-700" aria-live="polite">
+      {/* Fixed height: a changing line count would move the court under the user's finger. */}
+      <p className="mb-2 flex min-h-[3.75rem] items-end text-sm font-medium text-slate-700 sm:min-h-10" aria-live="polite">
         {hint}
       </p>
       <svg
@@ -116,10 +117,10 @@ export function CourtDiagram({ servePoint, landingPoint, onChange }: Props) {
           <text x={NET_X} y={-1.4}>Netz</text>
           <text x={NET_X - 3} y={COURT_WIDTH + 1.1}>3 m</text>
           <text x={NET_X + 3} y={COURT_WIDTH + 1.1}>3 m</text>
-          <text x={-2.2} y={COURT_WIDTH / 2} fontSize={0.65}>Aufschlag-</text>
-          <text x={-2.2} y={COURT_WIDTH / 2 + 0.8} fontSize={0.65}>zone</text>
-          <text x={COURT_LENGTH + 2.2} y={COURT_WIDTH / 2} fontSize={0.65}>Aufschlag-</text>
-          <text x={COURT_LENGTH + 2.2} y={COURT_WIDTH / 2 + 0.8} fontSize={0.65}>zone</text>
+          <text x={-2.2} y={-1.7} fontSize={0.65}>Aufschlag-</text>
+          <text x={-2.2} y={-0.9} fontSize={0.65}>zone</text>
+          <text x={COURT_LENGTH + 2.2} y={-1.7} fontSize={0.65}>Aufschlag-</text>
+          <text x={COURT_LENGTH + 2.2} y={-0.9} fontSize={0.65}>zone</text>
           <text x={COURT_LENGTH / 4} y={COURT_WIDTH + 2.3} fontSize={0.6}>
             18 × 9 m · Grundlinien links und rechts
           </text>

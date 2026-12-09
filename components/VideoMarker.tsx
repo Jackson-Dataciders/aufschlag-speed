@@ -37,6 +37,8 @@ type Analysis =
   | { state: "failed" };
 
 const FPS_OPTIONS = [30, 60, 120, 240];
+/** Used while the browser does not know the video length yet (seconds). */
+const FALLBACK_DURATION = 600;
 
 const MARK_TEXT: Record<MarkKey, { button: string; help: string; label: string }> = {
   contact: {
@@ -102,7 +104,8 @@ export function VideoMarker({ clock, onClockChange, contact, landing, onMark, on
   function handleLoadedMetadata() {
     const video = videoRef.current;
     if (!video) return;
-    setDuration(video.duration);
+    // Some recorded WebM files report Infinity until fully read; durationchange fixes it later.
+    setDuration(Number.isFinite(video.duration) ? video.duration : FALLBACK_DURATION);
     // Show the first frame on iOS, which does not render a poster frame otherwise.
     video.currentTime = 0.001;
   }
@@ -192,6 +195,10 @@ export function VideoMarker({ clock, onClockChange, contact, landing, onMark, on
             preload="auto"
             controls
             onLoadedMetadata={handleLoadedMetadata}
+            onDurationChange={(e) => {
+              const d = e.currentTarget.duration;
+              if (Number.isFinite(d) && d > 0) setDuration(d);
+            }}
             onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
             onSeeked={(e) => setCurrentTime(e.currentTarget.currentTime)}
             onPlay={() => setPlaying(true)}

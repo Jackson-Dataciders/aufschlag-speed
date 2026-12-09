@@ -1,4 +1,4 @@
-import type { EstimateResult } from "@/lib/physics";
+import { LONG_FLIGHT_TIME, type EstimateResult } from "@/lib/physics";
 import { formatNumber } from "@/lib/format";
 
 export function ResultCard({ result }: { result: EstimateResult }) {
@@ -35,12 +35,18 @@ export function ResultCard({ result }: { result: EstimateResult }) {
         </div>
       </dl>
 
+      {result.flightTime > LONG_FLIGHT_TIME && (
+        <p className="mt-4 rounded-lg bg-amber-100 p-3 text-sm text-amber-950">
+          <strong>Langer Flug ({formatNumber(result.flightTime, 2)} s):</strong> Der Ball ist wahrscheinlich in einem
+          deutlichen Bogen geflogen. Die App rechnet mit einer geraden Linie, deshalb liegt die echte Geschwindigkeit
+          hier eher höher, je nach Bogen um bis zu ca. 20 %.
+        </p>
+      )}
+
       <p className="mt-4 rounded-lg bg-white/70 p-3 text-xs text-slate-700">
         <strong>Das ist eine Schätzung.</strong> Der Ball wird beim Ballkontakt am schnellsten und durch den
         Luftwiderstand langsamer, deshalb liegt der Durchschnitt unter dem Wert beim Ballkontakt. Der Bereich ergibt sich daraus, dass
-        jede Markierung um ±1 Bild und jeder Punkt um ±0,5 m daneben liegen kann. Bei langsamen, hohen Aufschlägen
-        (Bogen) liegt der echte Wert eher etwas höher.
-      </p>
+        jede Markierung um ±1 Bild und jeder Punkt um ±0,5 m daneben liegen kann.      </p>
     </div>
   );
 }

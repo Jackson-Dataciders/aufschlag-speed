@@ -50,8 +50,10 @@ export function MethodExplanation() {
         </p>
         <p className="text-slate-600">
           <strong>Grenzen:</strong> Die Schwerkraft und der Bogen werden nicht berücksichtigt, ebenso wenig Drall
-          und Flattern. Bei schnellen, flachen Aufschlägen (ab ca. 80 km/h) liegt die Schätzung in Tests innerhalb
-          von ±3 %. Bei langsamen, hohen Aufschlägen wird sie zu niedrig, um bis zu ca. 15 %. Dein Video verlässt
+          und Flattern. In Tests mit simulierten Flugbahnen liegt die Schätzung bei schnellen, flachen Aufschlägen (ab
+          ca. 80 km/h) innerhalb von ±3 %, bei jedem Aufschlag mit höchstens 1,2 s Flugzeit innerhalb von −4 bis
+          +5 %. Langsame Aufschläge im hohen Bogen werden unterschätzt, um bis zu ca. 20 %. Die App weist dann
+          darauf hin. Dein Video verlässt
           nie deinen Browser. An den Server gehen nur die zwei Zeiten und die zwei Punkte.
         </p>
       </div>

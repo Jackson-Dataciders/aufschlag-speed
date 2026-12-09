@@ -8,6 +8,8 @@
  * for path length s and flight time t.
  */
 
+import { formatNumber } from "./format";
+
 export const SERVE_TYPES = ["jump", "float", "standing"] as const;
 export type ServeType = (typeof SERVE_TYPES)[number];
 
@@ -45,6 +47,12 @@ export const LIMITS = {
 } as const;
 
 export const MS_TO_KMH = 3.6;
+
+/**
+ * Above this flight time (s) the ball usually flew a noticeable arc and the
+ * straight-line model underestimates the speed (see physics.accuracy.test.ts).
+ */
+export const LONG_FLIGHT_TIME = 1.2;
 
 export interface Point {
   x: number;
@@ -158,7 +166,7 @@ export function estimateServeSpeed(input: EstimateInput): EstimateResult {
   if (flightTime > LIMITS.maxFlightTime) {
     throw new EstimateError(
       "time_too_long",
-      `Die Flugzeit ist mit ${flightTime.toFixed(2)} s länger als ${LIMITS.maxFlightTime} s. ` +
+      `Die Flugzeit ist mit ${formatNumber(flightTime, 2)} s länger als ${LIMITS.maxFlightTime} s. ` +
         "Ein Aufschlag dauert meist unter 2 s. Ist das Video eine verlangsamt abgespielte Zeitlupe " +
         "(z. B. vom iPhone exportiert oder geteilt)? Dann nimm die Originaldatei.",
     );

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   buildFrameTimes,
+  editInfoFromEntries,
   frameCount,
   frameDurationAt,
   frameIndexAt,
@@ -51,6 +52,31 @@ describe("buildFrameTimes", () => {
   it("ignores duplicate timestamps and invalid timescales", () => {
     expect(buildFrameTimes([{ cts: 0, duration: 1 }, { cts: 0, duration: 1 }], 30)).toEqual([0]);
     expect(buildFrameTimes(constantSamples(3, 1), 0)).toEqual([]);
+  });
+});
+
+describe("editInfoFromEntries", () => {
+  it("returns zero without an edit list", () => {
+    expect(editInfoFromEntries(undefined, 1000)).toEqual({ mediaTime: 0, emptyOffset: 0 });
+  });
+
+  it("uses the media_time of the first real edit", () => {
+    expect(editInfoFromEntries([{ segment_duration: 5000, media_time: 1024 }], 1000)).toEqual({
+      mediaTime: 1024,
+      emptyOffset: 0,
+    });
+  });
+
+  it("adds leading empty edits in movie timescale", () => {
+    expect(
+      editInfoFromEntries(
+        [
+          { segment_duration: 250, media_time: -1 },
+          { segment_duration: 4000, media_time: 0 },
+        ],
+        1000,
+      ),
+    ).toEqual({ mediaTime: 0, emptyOffset: 0.25 });
   });
 });
 
